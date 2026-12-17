@@ -15,119 +15,233 @@
 <meta property="og:image:height" content="640">
 <meta property="og:image:alt" content="Estamos de vacaciones · Juégate los juegos">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#1f6fb2">
+<meta name="theme-color" content="#36b6ff">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;600;800;900&display=swap" rel="stylesheet">
 <style>
-/* VOICE: alegre y claro, para padres desde el celular
-   COLOUR: cielo azul, sol amarillo, naranja, verde, rosado (vacaciones)
-   TYPE: Baloo 2 (títulos), Nunito (texto)
-   LAYOUT: una sola columna para celular */
-:root{--sky:#1f6fb2;--sky2:#4fb3ff;--sun:#ffc83d;--orange:#ff7a2f;--green:#2fae5a;--pink:#ff5c8a;--red:#d93b3b;
-  --bg:#eaf6ff;--card:#ffffff;--tile:#f4f9ff;--line:#cfe3f5;--text:#16324f;--muted:#5a7390}
+/* VOICE: fiesta de fin de vacaciones, alegre y clara para padres desde el celular
+   COLOUR: los de la imagen: cielo, arcoíris, agua de piscina, sol, verde palma
+   TYPE: Lilita One (títulos, como letras de afiche infantil), Nunito (texto)
+   LAYOUT: portada con la imagen en un aro arcoíris; luego un "pase de entrada" con
+           banderines, y cada hijo es una manilla de acceso de su propio color */
+:root{
+  --sky:#36b6ff;--sky-d:#0d6fb8;--sun:#ffc928;--orange:#ff8a1f;--red:#f0433a;--pink:#ff5fa2;
+  --purple:#8b5cf6;--green:#2fb95a;--water:#22d3ee;
+  --ink:#123456;--muted:#55708c;--paper:#fffdf6;--line:#e4ecf5;--tile:#f4f9ff;
+  --rainbow:linear-gradient(90deg,var(--red),var(--orange),var(--sun),var(--green),var(--sky),var(--purple),var(--pink));
+}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;color:var(--text);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh;
-  background:radial-gradient(80% 50% at 50% 0%,#bfe4ff,transparent 70%),radial-gradient(60% 40% at 0% 100%,#fff1c2,transparent 70%),var(--bg)}
+html{background:#bfe9ff}
+body{margin:0;color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh;
+  background:linear-gradient(180deg,#5cc6ff 0%,#a9e3ff 38%,#e9f8ff 70%,#fff8e3 100%) fixed}
+
+/* ---------- Cielo: nubes, globos y olas ---------- */
+.sky{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.cloud{position:absolute;width:160px;height:48px;background:#fff;border-radius:999px;opacity:.85;filter:blur(.3px);animation:drift linear infinite}
+.cloud::before,.cloud::after{content:"";position:absolute;background:#fff;border-radius:50%}
+.cloud::before{width:70px;height:70px;left:24px;top:-34px}
+.cloud::after{width:52px;height:52px;left:82px;top:-22px}
+.c1{top:9%;left:-180px;animation-duration:60s}
+.c2{top:26%;left:-180px;transform:scale(.7);animation-duration:85s;animation-delay:-40s}
+.c3{top:52%;left:-180px;transform:scale(.55);animation-duration:110s;animation-delay:-70s;opacity:.6}
+@keyframes drift{to{translate:calc(100vw + 360px) 0}}
+.balloon{position:absolute;bottom:-120px;width:44px;height:56px;border-radius:50% 50% 46% 46%;animation:float linear infinite;opacity:.9}
+.balloon::before{content:"";position:absolute;left:30%;top:16%;width:22%;height:24%;border-radius:50%;background:rgba(255,255,255,.55)}
+.balloon::after{content:"";position:absolute;left:50%;top:100%;width:1.5px;height:60px;background:rgba(18,52,86,.3)}
+.b1{left:6%;background:var(--red);animation-duration:17s}
+.b2{left:22%;background:var(--sun);animation-duration:22s;animation-delay:-6s;transform:scale(.8)}
+.b3{left:78%;background:var(--green);animation-duration:19s;animation-delay:-11s}
+.b4{left:90%;background:var(--pink);animation-duration:24s;animation-delay:-3s;transform:scale(.7)}
+.b5{left:60%;background:var(--purple);animation-duration:27s;animation-delay:-16s;transform:scale(.6)}
+@keyframes float{0%{translate:0 0;rotate:-4deg}50%{rotate:4deg}100%{translate:20px calc(-100vh - 200px);rotate:-4deg}}
+.waves{position:fixed;left:0;right:0;bottom:0;height:70px;pointer-events:none;z-index:0}
+.waves svg{position:absolute;bottom:0;width:200%;height:100%;animation:wave 9s linear infinite}
+.waves svg+svg{animation-duration:14s;animation-direction:reverse;opacity:.6}
+@keyframes wave{to{transform:translateX(-50%)}}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
-.stage{min-height:100vh;display:grid;place-items:center;padding:24px 16px}
-.kicker{font:800 13px Nunito,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--orange);margin:0}
-.big{font:800 clamp(38px,11vw,58px)/1 "Baloo 2",cursive;margin:4px 0;color:var(--sky);text-shadow:0 3px 0 var(--sun)}
-.sub{font:600 clamp(18px,5vw,22px) "Baloo 2",cursive;color:var(--text);margin:0}
-/* Portada: sol con globos */
-.intro{text-align:center;transition:opacity .6s,transform .6s}
+
+.stage{position:relative;z-index:1;min-height:100vh;display:grid;place-items:center;padding:24px 16px 96px}
+
+/* ---------- Banderines ---------- */
+.flags{display:block;width:100%;height:46px;margin:0 0 6px}
+.flags path.rope{fill:none;stroke:#7b5a3a;stroke-width:2}
+
+/* ---------- Títulos ---------- */
+.kicker{display:inline-block;font:900 12.5px Nunito,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#fff;background:var(--sky-d);padding:5px 14px;border-radius:999px;margin:0}
+.title{font:400 clamp(46px,14vw,74px)/.92 "Lilita One",cursive;margin:10px 0 4px;color:#fff;letter-spacing:.01em;
+  -webkit-text-stroke:2px var(--sky-d);paint-order:stroke fill;text-shadow:0 5px 0 var(--sky-d),0 9px 14px rgba(13,111,184,.35)}
+.title span{display:inline-block;animation:bob 2.4s ease-in-out infinite}
+.title span:nth-child(odd){color:var(--sun)}
+.title span:nth-child(3n){color:var(--pink)}
+.title span:nth-child(4n){color:var(--green)}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-3deg)}}
+.date{display:inline-flex;align-items:center;gap:8px;margin:10px 0 0;background:#fff;border:3px solid var(--sun);border-radius:16px;padding:6px 16px;font:900 17px Nunito,sans-serif;color:var(--ink);box-shadow:0 5px 0 var(--orange)}
+.date b{font:400 22px "Lilita One",cursive;color:var(--orange)}
+.count{display:block;margin-top:10px;font-weight:900;color:var(--sky-d)}
+
+/* ---------- Portada ---------- */
+.intro{text-align:center;width:min(520px,100%);transition:opacity .6s,transform .6s}
 .intro.gone{opacity:0;transform:scale(.85) translateY(-40px);pointer-events:none}
-.portada{display:block;width:min(300px,78vw);height:auto;margin:16px auto 0;border-radius:50%;filter:drop-shadow(0 12px 20px rgba(31,111,178,.3))}
-.portada[hidden]{display:none}
-.sunbox{position:relative;width:min(260px,70vw);margin:22px auto 0}
-.sunbox svg{width:100%;height:auto;display:block}
-.sunbox .rays{transform-origin:50% 50%;animation:spin 18s linear infinite}
+.ring{position:relative;width:min(300px,76vw);aspect-ratio:1;margin:22px auto 0}
+.ring::before{content:"";position:absolute;inset:-12px;border-radius:50%;
+  background:conic-gradient(var(--red),var(--orange),var(--sun),var(--green),var(--sky),var(--purple),var(--pink),var(--red));
+  animation:spin 8s linear infinite;-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 12px),#000 calc(100% - 11px));mask:radial-gradient(farthest-side,transparent calc(100% - 12px),#000 calc(100% - 11px))}
+.ring::after{content:"";position:absolute;inset:-26px;border-radius:50%;border:3px dashed rgba(255,255,255,.9);animation:spin 30s linear infinite reverse}
 @keyframes spin{to{transform:rotate(360deg)}}
-.tag{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:96px;height:96px;border-radius:50%;border:0;cursor:pointer;
-  background:#fff;box-shadow:0 6px 16px rgba(31,111,178,.35);font:800 17px/1.1 "Baloo 2",cursive;color:var(--sky);animation:pulse 1.8s infinite}
-.tag:focus-visible{outline:3px solid var(--sky);outline-offset:4px}
-@keyframes pulse{50%{box-shadow:0 6px 16px rgba(31,111,178,.35),0 0 0 14px rgba(255,200,61,.45)}}
-/* Tarjeta */
-.card{display:none;width:min(560px,100%);background:var(--card);border-radius:24px;padding:clamp(24px,6vw,40px) clamp(16px,5vw,34px);text-align:center;box-shadow:0 20px 50px rgba(31,111,178,.18);border-top:8px solid var(--sun)}
+.ring .pic{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:#fff;box-shadow:0 18px 40px rgba(13,111,184,.35);display:grid;place-items:center}
+.ring .pic img{width:100%;height:100%;object-fit:cover}
+.ring .pic .fallback{font:400 64px "Lilita One",cursive;color:var(--sun)}
+.ring.open .pic{animation:pop .9s cubic-bezier(.5,-.4,.4,1.4)}
+@keyframes pop{50%{transform:scale(1.12) rotate(12deg)}}
+.tag{margin:34px auto 0;display:inline-flex;align-items:center;gap:10px;min-height:58px;padding:12px 30px;border-radius:999px;border:0;cursor:pointer;
+  background:linear-gradient(180deg,#ffd84f,var(--orange));color:#3b1d00;font:400 24px "Lilita One",cursive;letter-spacing:.02em;
+  box-shadow:0 6px 0 #c4570a,0 14px 24px rgba(196,87,10,.35);animation:pulse 1.8s ease-in-out infinite}
+.tag:active{transform:translateY(4px);box-shadow:0 2px 0 #c4570a}
+.tag:focus-visible{outline:4px solid #fff;outline-offset:4px}
+@keyframes pulse{50%{transform:scale(1.06)}}
+.hint{margin:16px 0 0;color:var(--sky-d);font-weight:800}
+
+/* ---------- Pase de entrada ---------- */
+.card{display:none;width:min(560px,100%);position:relative;background:var(--paper);border-radius:26px;
+  padding:0 clamp(16px,5vw,34px) clamp(24px,5vw,34px);text-align:center;box-shadow:0 24px 60px rgba(13,111,184,.25);}
 .card.show{display:block;animation:rise .9s cubic-bezier(.2,.8,.2,1)}
-@keyframes rise{from{opacity:0;transform:translateY(60px) scale(.96)}}
-.lead{margin:10px auto 4px;max-width:40ch;color:var(--muted);text-wrap:balance}
+@keyframes rise{from{opacity:0;transform:translateY(70px) rotate(-2deg) scale(.96)}}
+.card .top{margin:0 calc(-1*clamp(16px,5vw,34px));padding:6px 16px 22px;background:linear-gradient(180deg,#5cc6ff,#36b6ff);border-radius:26px 26px 0 0;position:relative}
+.card .top .flags{margin-bottom:0}
+.card .mini{width:92px;height:92px;border-radius:50%;border:5px solid #fff;object-fit:cover;margin:-4px auto 0;display:block;box-shadow:0 8px 18px rgba(0,0,0,.2);background:#fff}
+.card .mini[hidden]{display:none}
+.card .title{font-size:clamp(38px,11vw,54px);margin-top:8px}
+.card .kicker{background:#fff;color:var(--sky-d);margin-top:6px}
+.perf{height:0;border-top:3px dashed var(--line);margin:0 0 18px}
+.pass{font:900 12px Nunito,sans-serif;letter-spacing:.3em;color:var(--muted);margin:14px 0 10px}
+.lead{margin:0 auto 4px;max-width:40ch;color:var(--muted);text-wrap:balance}
 .info{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0 0}
-.info span{background:var(--tile);border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-weight:700;font-size:14px}
+.info span{background:#fff;border:2px solid var(--sun);border-radius:999px;padding:4px 14px;font-weight:900;font-size:14px}
 .info:empty{display:none}
-.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:16px 0 4px}
-.stats div{background:var(--tile);border:1px solid var(--line);border-radius:14px;padding:10px 4px}
-.stats b{display:block;font:800 clamp(26px,7vw,32px)/1 "Baloo 2",cursive;color:var(--sky);font-variant-numeric:tabular-nums}
-.stats span{font-size:13px;color:var(--muted)}
-h2{font:800 22px "Baloo 2",cursive;margin:24px 0 8px;color:var(--sky);text-align:start;display:flex;align-items:center;gap:8px}
-h2 i{font-style:normal;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--sun);color:var(--text);font-size:17px;flex:none}
-label.f{display:block;text-align:start;font-weight:800;font-size:14px;margin:10px 0 4px}
-input.t,select.t{width:100%;min-height:48px;font:16px Nunito,sans-serif;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--tile);color:var(--text)}
-input.t::placeholder{color:#8aa0b8}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0 4px}
+.stats div{border-radius:18px;padding:12px 6px;color:#fff}
+.stats div:first-child{background:linear-gradient(160deg,var(--sky),var(--sky-d))}
+.stats div:last-child{background:linear-gradient(160deg,#4fd67a,var(--green))}
+.stats b{display:block;font:400 clamp(30px,8vw,38px)/1 "Lilita One",cursive;font-variant-numeric:tabular-nums}
+.stats span{font-size:13px;font-weight:800;opacity:.95}
+
+h2{font:400 24px "Lilita One",cursive;margin:28px 0 10px;color:var(--ink);text-align:start;display:flex;align-items:center;gap:10px}
+h2 i{font-style:normal;display:inline-grid;place-items:center;width:36px;height:36px;border-radius:12px;background:var(--sun);color:var(--ink);font-size:20px;flex:none;transform:rotate(-6deg);box-shadow:0 3px 0 var(--orange)}
+label.f{display:block;text-align:start;font-weight:900;font-size:14px;margin:10px 0 4px}
+input.t,select.t{width:100%;min-height:50px;font:600 16px Nunito,sans-serif;padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:#fff;color:var(--ink);transition:border-color .2s,box-shadow .2s}
+input.t:focus,select.t:focus{border-color:var(--sky);box-shadow:0 0 0 4px rgba(54,182,255,.2);outline:none}
+input.t::placeholder{color:#9db0c4}
+select.t{-webkit-appearance:none;appearance:none;padding-right:40px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%230d6fb8' stroke-width='2.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 14px center}
 .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 @media(max-width:380px){.row2{grid-template-columns:1fr}}
-/* Cada hijo */
-.kid{position:relative;text-align:start;background:var(--tile);border:2px solid var(--line);border-radius:16px;padding:12px 14px 14px;margin:0 0 12px;transition:border-color .2s}
-.kid.si{border-color:var(--green)}
-.kid.no{border-color:var(--red)}
-.kid .top{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.kid .top b{font:800 18px "Baloo 2",cursive;color:var(--orange)}
-.kid .del{border:0;background:transparent;color:var(--red);font:700 14px Nunito,sans-serif;cursor:pointer;min-height:36px;padding:0 6px}
+
+/* ---------- Manillas: una por hijo ---------- */
+.kid{--c:var(--orange);position:relative;text-align:start;background:#fff;border:2px solid var(--line);border-radius:18px;padding:14px 14px 14px 30px;margin:0 0 14px;overflow:hidden;transition:border-color .2s,transform .2s;animation:slide .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes slide{from{opacity:0;transform:translateX(-24px)}}
+.kid::before{content:"";position:absolute;left:0;top:0;bottom:0;width:18px;background:repeating-linear-gradient(180deg,var(--c) 0 14px,color-mix(in srgb,var(--c) 75%,#fff) 14px 28px)}
+.kid::after{content:"";position:absolute;left:4px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 2px rgba(0,0,0,.12)}
+.kid:nth-child(5n+1){--c:var(--orange)}
+.kid:nth-child(5n+2){--c:var(--pink)}
+.kid:nth-child(5n+3){--c:var(--green)}
+.kid:nth-child(5n+4){--c:var(--purple)}
+.kid:nth-child(5n+5){--c:var(--sky)}
+.kid.si{border-color:color-mix(in srgb,var(--green) 55%,#fff)}
+.kid.no{border-color:color-mix(in srgb,var(--red) 45%,#fff);background:#fff7f7}
+.kid .head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.kid .head b{font:400 19px "Lilita One",cursive;color:var(--c);letter-spacing:.02em}
+.kid .del{border:0;background:transparent;color:var(--red);font:800 14px Nunito,sans-serif;cursor:pointer;min-height:36px;padding:0 6px}
 .kgrid{display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:10px}
-.yesno{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-.yesno button{min-height:46px;border-radius:12px;border:2px solid var(--line);background:#fff;font:800 15px Nunito,sans-serif;color:var(--muted);cursor:pointer}
-.yesno button[aria-pressed=true].y{background:var(--green);border-color:var(--green);color:#fff}
-.yesno button[aria-pressed=true].n{background:var(--red);border-color:var(--red);color:#fff}
-.add{width:100%;min-height:48px;border-radius:14px;border:2px dashed var(--sky2);background:#fff;color:var(--sky);font:800 16px Nunito,sans-serif;cursor:pointer}
+.yesno{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.yesno button{min-height:50px;border-radius:14px;border:2px solid var(--line);background:var(--tile);font:900 15px Nunito,sans-serif;color:var(--muted);cursor:pointer;transition:transform .15s,background .2s}
+.yesno button:active{transform:scale(.96)}
+.yesno button[aria-pressed=true].y{background:var(--green);border-color:var(--green);color:#fff;box-shadow:0 4px 0 #1d8a40}
+.yesno button[aria-pressed=true].n{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 4px 0 #b52a23}
+.add{width:100%;min-height:52px;border-radius:16px;border:3px dashed var(--sky);background:rgba(54,182,255,.08);color:var(--sky-d);font:900 16px Nunito,sans-serif;cursor:pointer}
 .add:disabled{opacity:.4;cursor:default}
-.btn{min-height:50px;padding:10px 22px;border-radius:999px;border:0;font:800 16px Nunito,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
-.btn:disabled{opacity:.5;cursor:default}
-.btn.main{width:100%;margin-top:18px;background:linear-gradient(90deg,var(--orange),var(--sun));color:#2a1a00;box-shadow:0 8px 18px rgba(255,122,47,.35)}
-.btn.line{background:#fff;color:var(--sky);border:2px solid var(--sky)}
-.btn.wa{background:#25d366;color:#fff}
-.btn:focus-visible,input:focus-visible,select:focus-visible,.yesno button:focus-visible,.add:focus-visible,.del:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
-.msg{min-height:1.4em;font-weight:800;color:var(--red);margin:10px 0 0}
-/* Constancia */
-.ticket{display:none;margin:8px auto 0;text-align:start;background:linear-gradient(160deg,#fff8e1,#fff);border:2px solid var(--sun);border-radius:18px;padding:16px 18px}
+
+.btn{min-height:50px;padding:10px 22px;border-radius:999px;border:0;font:900 16px Nunito,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:disabled{opacity:.55;cursor:default}
+.btn.main{width:100%;min-height:60px;margin-top:22px;background:linear-gradient(180deg,#ffd84f,var(--orange));color:#3b1d00;font:400 23px "Lilita One",cursive;letter-spacing:.02em;box-shadow:0 6px 0 #c4570a,0 14px 24px rgba(196,87,10,.3)}
+.btn.main:active{transform:translateY(4px);box-shadow:0 2px 0 #c4570a}
+.btn.line{background:#fff;color:var(--sky-d);border:2px solid var(--sky)}
+.btn.wa{background:#25d366;color:#fff;box-shadow:0 4px 0 #189a49}
+.btn:focus-visible,.yesno button:focus-visible,.add:focus-visible,.del:focus-visible{outline:3px solid var(--sky-d);outline-offset:2px}
+.msg{min-height:1.4em;font-weight:900;color:var(--red);margin:10px 0 0}
+
+/* ---------- Constancia: manillas selladas ---------- */
+.ticket{display:none;position:relative;margin:4px auto 0;text-align:start;background:#fff;border:3px solid var(--sun);border-radius:20px;padding:18px 18px 12px}
 .ticket.show{display:block;animation:rise .7s}
-.ticket small{color:var(--orange);font-weight:800;letter-spacing:.06em}
-.ticket .who{font:800 22px/1.2 "Baloo 2",cursive;margin:4px 0 8px;overflow-wrap:anywhere}
-.ticket ul{list-style:none;padding:0;margin:0}
-.ticket li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px dashed var(--line)}
-.ticket li span{overflow-wrap:anywhere}
-.ticket li em{font-style:normal;font-weight:800;flex:none}
+.ticket small{color:var(--orange);font-weight:900;letter-spacing:.08em;font-size:12.5px}
+.ticket .who{font:400 24px/1.15 "Lilita One",cursive;margin:4px 0 10px;overflow-wrap:anywhere;padding-right:90px}
+.stamp{position:absolute;right:12px;top:16px;transform:rotate(12deg);border:3px solid var(--green);color:var(--green);border-radius:10px;padding:2px 8px;font:400 15px "Lilita One",cursive;letter-spacing:.06em;opacity:.9;animation:stamp .5s .3s both cubic-bezier(.3,1.6,.5,1)}
+@keyframes stamp{from{opacity:0;transform:rotate(12deg) scale(2.2)}}
+.ticket ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.ticket li{--c:var(--orange);display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px 10px 22px;border-radius:12px;background:var(--tile);position:relative;overflow:hidden}
+.ticket li::before{content:"";position:absolute;left:0;top:0;bottom:0;width:10px;background:var(--c)}
+.ticket li:nth-child(5n+2){--c:var(--pink)}
+.ticket li:nth-child(5n+3){--c:var(--green)}
+.ticket li:nth-child(5n+4){--c:var(--purple)}
+.ticket li:nth-child(5n+5){--c:var(--sky)}
+.ticket li span{overflow-wrap:anywhere;font-weight:800}
+.ticket li em{font-style:normal;font-weight:900;flex:none;font-size:14px}
 .ticket li em.si{color:var(--green)}
 .ticket li em.no{color:var(--red)}
-.btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:16px 0 0}
-.foot{margin-top:24px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
-.foot b{color:var(--text)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:18px 0 0}
+.foot{margin-top:26px;padding-top:14px;border-top:3px dashed var(--line);color:var(--muted);font-size:14px}
+.foot b{color:var(--ink)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<!-- Cielo de fondo -->
+<div class="sky" aria-hidden="true">
+  <div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>
+  <div class="balloon b1"></div><div class="balloon b2"></div><div class="balloon b3"></div><div class="balloon b4"></div><div class="balloon b5"></div>
+</div>
+<div class="waves" aria-hidden="true">
+  <svg viewBox="0 0 1440 70" preserveAspectRatio="none"><path fill="#22d3ee" fill-opacity=".55" d="M0 30C120 10 240 10 360 30S600 50 720 30 960 10 1080 30 1320 50 1440 30V70H0Z"/><path fill="#22d3ee" fill-opacity=".55" d="M0 30C120 10 240 10 360 30S600 50 720 30 960 10 1080 30 1320 50 1440 30V70H0Z" transform="translate(720 0)"/></svg>
+  <svg viewBox="0 0 1440 70" preserveAspectRatio="none"><path fill="#36b6ff" fill-opacity=".5" d="M0 40C180 20 360 20 540 40S900 60 1080 40 1260 20 1440 40V70H0Z"/><path fill="#36b6ff" fill-opacity=".5" d="M0 40C180 20 360 20 540 40S900 60 1080 40 1260 20 1440 40V70H0Z" transform="translate(720 0)"/></svg>
+</div>
+<!-- Banderines reutilizables -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="banderines" viewBox="0 0 400 46" preserveAspectRatio="none">
+    <path class="rope" d="M0 4Q200 30 400 4" fill="none" stroke="#7b5a3a" stroke-width="2"/>
+    <g>
+      <path d="M8 6l24 2-10 30z" fill="#f0433a"/><path d="M40 10l26 3-11 30z" fill="#ff8a1f"/>
+      <path d="M74 14l26 2-11 30z" fill="#ffc928"/><path d="M108 17l26 1-12 30z" fill="#2fb95a"/>
+      <path d="M142 19l26 0-13 30z" fill="#36b6ff"/><path d="M176 20l26 0-13 30z" fill="#8b5cf6"/>
+      <path d="M210 20l26-1-13 30z" fill="#ff5fa2"/><path d="M244 19l26-1-14 30z" fill="#f0433a"/>
+      <path d="M278 17l26-2-14 30z" fill="#ff8a1f"/><path d="M312 14l26-3-14 30z" fill="#ffc928"/>
+      <path d="M346 10l26-3-15 30z" fill="#2fb95a"/><path d="M378 6l20-2-12 28z" fill="#36b6ff"/>
+    </g>
+  </symbol>
+</svg>
 <canvas id="fx"></canvas>
+
 <main class="stage">
   <section class="intro" id="intro">
+    <svg class="flags" aria-hidden="true"><use href="#banderines"/></svg>
     <p class="kicker">Vacaciones Recreativas</p>
-    <p class="big">¡Gran Clausura!</p>
-    <p class="sub">Confirma la asistencia de tus hijos</p>
-    <img class="portada" src="portada.jpg" alt="Estamos de vacaciones · Juégate los juegos" onerror="this.hidden=true">
-    <div class="sunbox">
-      <svg viewBox="0 0 200 200" aria-hidden="true">
-        <g class="rays" fill="#ffc83d">
-          <path d="M100 4l8 30h-16zM100 196l-8-30h16zM4 100l30-8v16zM196 100l-30 8v-16zM32 32l27 15-12 12zM168 168l-27-15 12-12zM168 32l-15 27-12-12zM32 168l15-27 12 12z"/>
-        </g>
-        <circle cx="100" cy="100" r="58" fill="#ffc83d"/>
-        <circle cx="100" cy="100" r="50" fill="#ffd970"/>
-      </svg>
-      <button class="tag" id="tag" aria-label="Abrir la confirmación">Toca<br>aquí</button>
+    <h1 class="title" aria-label="¡Gran Clausura!"><span>¡</span><span>G</span><span>r</span><span>a</span><span>n</span><br><span>C</span><span>l</span><span>a</span><span>u</span><span>s</span><span>u</span><span>r</span><span>a</span><span>!</span></h1>
+    <div class="date" id="dateIntro" hidden>📅 <b id="dateTxt"></b></div>
+    <span class="count" id="count"></span>
+    <div class="ring" id="ring">
+      <div class="pic"><img src="portada.jpg" alt="Estamos de vacaciones · Juégate los juegos" onerror="this.outerHTML='&lt;span class=fallback&gt;☀&lt;/span&gt;'"></div>
     </div>
-    <p style="margin-top:18px;color:var(--muted)">Toca el sol para confirmar</p>
+    <button class="tag" id="tag">🎟️ Confirmar asistencia</button>
+    <p class="hint">Toca el botón y llena tu pase de entrada</p>
   </section>
 
   <article class="card" id="card">
-    <p class="kicker">Vacaciones Recreativas</p>
-    <p class="big">¡Gran Clausura!</p>
-    <p class="lead">Confirma si tu hijo o tus hijos asistirán a la clausura. Si tienes varios, agrégalos todos.</p>
+    <div class="top">
+      <svg class="flags" aria-hidden="true"><use href="#banderines"/></svg>
+      <img class="mini" src="portada.jpg" alt="" onerror="this.hidden=true">
+      <p class="title" aria-hidden="true">¡Gran Clausura!</p>
+      <p class="kicker">Vacaciones Recreativas</p>
+    </div>
+    <p class="pass">★ PASE DE ENTRADA ★</p>
+    <div class="perf"></div>
+    <p class="lead">Confirma si tu hijo o tus hijos asistirán a la clausura. Si tienes varios, agrégalos a todos.</p>
     <div class="info" id="info"></div>
 
     <div class="stats" aria-live="polite">
@@ -155,13 +269,14 @@ input.t::placeholder{color:#8aa0b8}
 
       <h2><i>2</i> Hijos</h2>
       <div id="kids"></div>
-      <button class="add" type="button" id="add">+ Agregar otro hijo</button>
+      <button class="add" type="button" id="add">＋ Agregar otro hijo</button>
 
-      <button class="btn main" type="submit" id="send">Confirmar asistencia</button>
+      <button class="btn main" type="submit" id="send">¡Confirmar asistencia!</button>
       <p class="msg" id="msg" aria-live="polite"></p>
     </form>
 
     <div class="ticket" id="ticket">
+      <span class="stamp">CONFIRMADO</span>
       <small id="tNum">CONFIRMACIÓN</small>
       <div class="who" id="tWho"></div>
       <ul id="tList"></ul>
@@ -181,7 +296,8 @@ input.t::placeholder{color:#8aa0b8}
 // URL de la aplicación web de Apps Script (termina en /exec)
 const API='https://script.google.com/macros/s/AKfycbz52UbYP8ZefzPtVcpnf9s-HM_bOIWUbjHCneNX9SLJm3pD1o6cLUrkhB4L_XaXtDnvhw/exec';
 // Datos de la clausura (déjalos en '' si no quieres mostrarlos)
-const FECHA='Viernes 18 de diciembre';      // Ej.: 'Viernes 9 de enero'
+const FECHA='Viernes 18 de diciembre';
+const DIA_EVENTO='2026-12-18';   // para la cuenta regresiva (año-mes-día)
 const HORA='';       // Ej.: '3:00 p. m.'
 const LUGAR='';      // Ej.: 'Coliseo del colegio'
 // WhatsApp que recibe el aviso (57 + número). Déjalo en '' para no mostrar el botón
@@ -193,58 +309,65 @@ const el=id=>document.getElementById(id);
 const apiOk=API.startsWith('https://script.google.com/');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* Datos de la clausura en etiquetas */
+/* Fecha, cuenta regresiva y datos de la clausura */
+if(FECHA){el('dateTxt').textContent=FECHA;el('dateIntro').hidden=false}
+if(DIA_EVENTO){
+  const hoy=new Date();hoy.setHours(0,0,0,0);
+  const dias=Math.round((new Date(DIA_EVENTO+'T00:00:00')-hoy)/864e5);
+  el('count').textContent=dias>1?'¡Faltan '+dias+' días!':dias===1?'¡Es mañana!':dias===0?'¡Es hoy! 🎉':'';
+}
 [['📅',FECHA],['🕒',HORA],['📍',LUGAR]].forEach(([ic,t])=>{
   if(!t)return;const s=document.createElement('span');s.textContent=ic+' '+t;el('info').appendChild(s);
 });
 
-/* Efecto: confeti y globos */
+/* Efecto: confeti, serpentinas y estrellas */
 const cv=el('fx'),ctx=cv.getContext('2d');
 let parts=[],running=false;
 const size=()=>{cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)};
 size();addEventListener('resize',size);
-const COLORES=['#ffc83d','#ff7a2f','#2fae5a','#4fb3ff','#ff5c8a'];
+const COLORES=['#f0433a','#ff8a1f','#ffc928','#2fb95a','#36b6ff','#8b5cf6','#ff5fa2'];
 function burst(x,y,n){
   if(reduce)return;
   for(let i=0;i<n;i++){
-    const ball=Math.random()<.2;
-    parts.push({x,y,vx:(Math.random()-.5)*12,vy:-Math.random()*14-6,r:Math.random()*6.28,vr:(Math.random()-.5)*.3,
-      ball,s:ball?7+Math.random()*5:4+Math.random()*5,c:COLORES[i%5],life:0});
+    const k=Math.random();const kind=k<.15?'star':k<.35?'ribbon':'paper';
+    parts.push({x,y,vx:(Math.random()-.5)*13,vy:-Math.random()*15-6,r:Math.random()*6.28,vr:(Math.random()-.5)*.35,
+      kind,s:kind==='star'?6+Math.random()*4:4+Math.random()*5,c:COLORES[i%7],life:0,w:Math.random()*6.28});
   }
   if(!running){running=true;requestAnimationFrame(tick)}
 }
+function star(s){ctx.beginPath();for(let i=0;i<10;i++){const r=i%2?s*.45:s,a=i*Math.PI/5-Math.PI/2;ctx.lineTo(Math.cos(a)*r,Math.sin(a)*r)}ctx.closePath();ctx.fill()}
 function tick(){
   ctx.clearRect(0,0,innerWidth,innerHeight);
-  parts=parts.filter(p=>p.y<innerHeight+60&&p.life<400);
+  parts=parts.filter(p=>p.y<innerHeight+60&&p.life<420);
   for(const p of parts){
-    p.life++;p.vy+=p.ball?.12:.24;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;
-    ctx.save();ctx.translate(p.x,p.y);ctx.fillStyle=p.c;
-    if(p.ball){
-      ctx.beginPath();ctx.ellipse(0,0,p.s*.85,p.s,0,0,6.28);ctx.fill();
-      ctx.strokeStyle='rgba(22,50,79,.35)';ctx.beginPath();ctx.moveTo(0,p.s);ctx.lineTo(0,p.s*2.6);ctx.stroke();
-    }else{ctx.rotate(p.r);ctx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2)}
+    p.life++;p.vy+=.24;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.w+=.2;
+    ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.c;
+    if(p.kind==='star')star(p.s);
+    else if(p.kind==='ribbon'){ctx.strokeStyle=p.c;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(-10,0);ctx.bezierCurveTo(-4,Math.sin(p.w)*8,4,-Math.sin(p.w)*8,10,0);ctx.stroke()}
+    else ctx.fillRect(-p.s/2,-p.s/4*(1+Math.sin(p.w)),p.s,p.s/2*(1+Math.sin(p.w)));
     ctx.restore();
   }
   if(parts.length)requestAnimationFrame(tick);else{running=false;ctx.clearRect(0,0,innerWidth,innerHeight)}
 }
 
-/* Abrir la tarjeta */
+/* Abrir el pase */
 el('tag').addEventListener('click',()=>{
-  const r=el('tag').getBoundingClientRect();
-  burst(r.left+r.width/2,r.top+r.height/2,90);
-  setTimeout(()=>el('intro').classList.add('gone'),500);
-  setTimeout(()=>{el('intro').style.display='none';el('card').classList.add('show');scrollTo(0,0)},1000);
+  el('ring').classList.add('open');
+  const r=el('ring').getBoundingClientRect();
+  burst(r.left+r.width/2,r.top+r.height/2,120);
+  setTimeout(()=>el('intro').classList.add('gone'),600);
+  setTimeout(()=>{el('intro').style.display='none';el('card').classList.add('show');scrollTo(0,0)},1100);
 });
 
-/* Lista de hijos: cada uno con nombre, edad y Sí / No */
+/* Lista de hijos: cada uno es una manilla con nombre, edad y Sí / No */
 function addKid(datos){
   const box=el('kids');
   if(box.children.length>=MAX_HIJOS)return;
   const d=document.createElement('div');d.className='kid si';d.dataset.a='Sí';
-  d.innerHTML='<div class="top"><b></b><button type="button" class="del">Quitar</button></div>'+
+  d.innerHTML='<div class="head"><b></b><button type="button" class="del">Quitar</button></div>'+
     '<div class="kgrid"><div><label class="f">Nombre del niño o niña</label><input class="t kn" maxlength="60" placeholder="Nombre completo"></div>'+
     '<div><label class="f">Edad</label><input class="t ke" inputmode="numeric" maxlength="2" placeholder="8"></div></div>'+
-    '<div class="yesno" role="group" aria-label="¿Asiste a la clausura?"><button type="button" class="y" aria-pressed="true">✔ Sí asiste</button><button type="button" class="n" aria-pressed="false">✖ No asiste</button></div>';
+    '<div class="yesno" role="group" aria-label="¿Asiste a la clausura?"><button type="button" class="y" aria-pressed="true">🎉 Sí asiste</button><button type="button" class="n" aria-pressed="false">No asiste</button></div>';
   if(datos){d.querySelector('.kn').value=datos.n||'';d.querySelector('.ke').value=datos.e||'';setAsiste(d,datos.a||'Sí')}
   box.appendChild(d);renumber();
   return d;
@@ -256,7 +379,7 @@ function setAsiste(d,a){
 function renumber(){
   const kids=[...el('kids').children];
   kids.forEach((d,i)=>{
-    d.querySelector('.top b').textContent='Hijo '+(i+1);
+    d.querySelector('.head b').textContent='MANILLA · HIJO '+(i+1);
     d.querySelector('.del').hidden=kids.length===1;
     const [ln,le]=d.querySelectorAll('label');const kn=d.querySelector('.kn'),ke=d.querySelector('.ke');
     kn.id='kn'+i;ln.htmlFor=kn.id;ke.id='ke'+i;le.htmlFor=ke.id;
@@ -265,7 +388,7 @@ function renumber(){
 }
 el('kids').addEventListener('click',e=>{
   const d=e.target.closest('.kid');if(!d)return;
-  if(e.target.closest('.y'))setAsiste(d,'Sí');
+  if(e.target.closest('.y')){setAsiste(d,'Sí');const r=e.target.getBoundingClientRect();burst(r.left+r.width/2,r.top,18)}
   else if(e.target.closest('.n'))setAsiste(d,'No');
   else if(e.target.closest('.del')){d.remove();renumber()}
 });
@@ -304,12 +427,12 @@ el('form').addEventListener('submit',async e=>{
       '&parentesco='+encodeURIComponent(par)+'&hijos='+encodeURIComponent(JSON.stringify(hijos));
     j=await (await fetch(API+q)).json();
   }catch(_){}
-  btn.disabled=false;btn.textContent='Confirmar asistencia';
+  btn.disabled=false;btn.textContent='¡Confirmar asistencia!';
   if(!j||!j.ok){msg.textContent=(j&&j.error)||'No se pudo enviar. Revisa tu internet e inténtalo de nuevo.';return}
   showStats(j);
 
-  /* Constancia */
-  el('tNum').textContent=(j.actualizado?'CONFIRMACIÓN ACTUALIZADA':'CONFIRMACIÓN')+' · FAMILIA N.º '+j.numero;
+  /* Constancia con manillas selladas */
+  el('tNum').textContent=(j.actualizado?'PASE ACTUALIZADO':'PASE')+' · FAMILIA N.º '+j.numero;
   el('tWho').textContent=name+' ('+par+')';
   const ul=el('tList');ul.innerHTML='';
   hijos.forEach(h=>{
@@ -321,7 +444,7 @@ el('form').addEventListener('submit',async e=>{
   el('form').hidden=true;
   const tk=el('ticket');tk.classList.remove('show');void tk.offsetWidth;tk.classList.add('show');
   el('after').hidden=false;
-  const r=tk.getBoundingClientRect();burst(r.left+r.width/2,r.top+40,80);
+  const r=tk.getBoundingClientRect();burst(r.left+r.width/2,r.top+40,110);
   tk.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});
 
   if(WHATSAPP){
