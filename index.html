@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clausura Vacaciones Recreativas</title>
+<meta name="description" content="Confirma la asistencia de tus hijos a la clausura de las Vacaciones Recreativas.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Clausura Vacaciones Recreativas · Confirma la asistencia">
+<meta property="og:description" content="Toca para confirmar si tu hijo o tus hijos asisten a la clausura.">
+<meta property="og:locale" content="es_CO">
+<meta property="og:url" content="https://jerson0915.github.io/clausura-vacaciones/">
+<meta property="og:image" content="https://jerson0915.github.io/clausura-vacaciones/portada.jpg?v=1">
+<meta property="og:image:width" content="640">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Estamos de vacaciones · Juégate los juegos">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1f6fb2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: alegre y claro, para padres desde el celular
+   COLOUR: cielo azul, sol amarillo, naranja, verde, rosado (vacaciones)
+   TYPE: Baloo 2 (títulos), Nunito (texto)
+   LAYOUT: una sola columna para celular */
+:root{--sky:#1f6fb2;--sky2:#4fb3ff;--sun:#ffc83d;--orange:#ff7a2f;--green:#2fae5a;--pink:#ff5c8a;--red:#d93b3b;
+  --bg:#eaf6ff;--card:#ffffff;--tile:#f4f9ff;--line:#cfe3f5;--text:#16324f;--muted:#5a7390}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--text);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh;
+  background:radial-gradient(80% 50% at 50% 0%,#bfe4ff,transparent 70%),radial-gradient(60% 40% at 0% 100%,#fff1c2,transparent 70%),var(--bg)}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+.stage{min-height:100vh;display:grid;place-items:center;padding:24px 16px}
+.kicker{font:800 13px Nunito,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--orange);margin:0}
+.big{font:800 clamp(38px,11vw,58px)/1 "Baloo 2",cursive;margin:4px 0;color:var(--sky);text-shadow:0 3px 0 var(--sun)}
+.sub{font:600 clamp(18px,5vw,22px) "Baloo 2",cursive;color:var(--text);margin:0}
+/* Portada: sol con globos */
+.intro{text-align:center;transition:opacity .6s,transform .6s}
+.intro.gone{opacity:0;transform:scale(.85) translateY(-40px);pointer-events:none}
+.portada{display:block;width:min(300px,78vw);height:auto;margin:16px auto 0;border-radius:50%;filter:drop-shadow(0 12px 20px rgba(31,111,178,.3))}
+.portada[hidden]{display:none}
+.sunbox{position:relative;width:min(260px,70vw);margin:22px auto 0}
+.sunbox svg{width:100%;height:auto;display:block}
+.sunbox .rays{transform-origin:50% 50%;animation:spin 18s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.tag{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:96px;height:96px;border-radius:50%;border:0;cursor:pointer;
+  background:#fff;box-shadow:0 6px 16px rgba(31,111,178,.35);font:800 17px/1.1 "Baloo 2",cursive;color:var(--sky);animation:pulse 1.8s infinite}
+.tag:focus-visible{outline:3px solid var(--sky);outline-offset:4px}
+@keyframes pulse{50%{box-shadow:0 6px 16px rgba(31,111,178,.35),0 0 0 14px rgba(255,200,61,.45)}}
+/* Tarjeta */
+.card{display:none;width:min(560px,100%);background:var(--card);border-radius:24px;padding:clamp(24px,6vw,40px) clamp(16px,5vw,34px);text-align:center;box-shadow:0 20px 50px rgba(31,111,178,.18);border-top:8px solid var(--sun)}
+.card.show{display:block;animation:rise .9s cubic-bezier(.2,.8,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(60px) scale(.96)}}
+.lead{margin:10px auto 4px;max-width:40ch;color:var(--muted);text-wrap:balance}
+.info{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0 0}
+.info span{background:var(--tile);border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-weight:700;font-size:14px}
+.info:empty{display:none}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:16px 0 4px}
+.stats div{background:var(--tile);border:1px solid var(--line);border-radius:14px;padding:10px 4px}
+.stats b{display:block;font:800 clamp(26px,7vw,32px)/1 "Baloo 2",cursive;color:var(--sky);font-variant-numeric:tabular-nums}
+.stats span{font-size:13px;color:var(--muted)}
+h2{font:800 22px "Baloo 2",cursive;margin:24px 0 8px;color:var(--sky);text-align:start;display:flex;align-items:center;gap:8px}
+h2 i{font-style:normal;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--sun);color:var(--text);font-size:17px;flex:none}
+label.f{display:block;text-align:start;font-weight:800;font-size:14px;margin:10px 0 4px}
+input.t,select.t{width:100%;min-height:48px;font:16px Nunito,sans-serif;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--tile);color:var(--text)}
+input.t::placeholder{color:#8aa0b8}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+@media(max-width:380px){.row2{grid-template-columns:1fr}}
+/* Cada hijo */
+.kid{position:relative;text-align:start;background:var(--tile);border:2px solid var(--line);border-radius:16px;padding:12px 14px 14px;margin:0 0 12px;transition:border-color .2s}
+.kid.si{border-color:var(--green)}
+.kid.no{border-color:var(--red)}
+.kid .top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.kid .top b{font:800 18px "Baloo 2",cursive;color:var(--orange)}
+.kid .del{border:0;background:transparent;color:var(--red);font:700 14px Nunito,sans-serif;cursor:pointer;min-height:36px;padding:0 6px}
+.kgrid{display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:10px}
+.yesno{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.yesno button{min-height:46px;border-radius:12px;border:2px solid var(--line);background:#fff;font:800 15px Nunito,sans-serif;color:var(--muted);cursor:pointer}
+.yesno button[aria-pressed=true].y{background:var(--green);border-color:var(--green);color:#fff}
+.yesno button[aria-pressed=true].n{background:var(--red);border-color:var(--red);color:#fff}
+.add{width:100%;min-height:48px;border-radius:14px;border:2px dashed var(--sky2);background:#fff;color:var(--sky);font:800 16px Nunito,sans-serif;cursor:pointer}
+.add:disabled{opacity:.4;cursor:default}
+.btn{min-height:50px;padding:10px 22px;border-radius:999px;border:0;font:800 16px Nunito,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.main{width:100%;margin-top:18px;background:linear-gradient(90deg,var(--orange),var(--sun));color:#2a1a00;box-shadow:0 8px 18px rgba(255,122,47,.35)}
+.btn.line{background:#fff;color:var(--sky);border:2px solid var(--sky)}
+.btn.wa{background:#25d366;color:#fff}
+.btn:focus-visible,input:focus-visible,select:focus-visible,.yesno button:focus-visible,.add:focus-visible,.del:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.msg{min-height:1.4em;font-weight:800;color:var(--red);margin:10px 0 0}
+/* Constancia */
+.ticket{display:none;margin:8px auto 0;text-align:start;background:linear-gradient(160deg,#fff8e1,#fff);border:2px solid var(--sun);border-radius:18px;padding:16px 18px}
+.ticket.show{display:block;animation:rise .7s}
+.ticket small{color:var(--orange);font-weight:800;letter-spacing:.06em}
+.ticket .who{font:800 22px/1.2 "Baloo 2",cursive;margin:4px 0 8px;overflow-wrap:anywhere}
+.ticket ul{list-style:none;padding:0;margin:0}
+.ticket li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px dashed var(--line)}
+.ticket li span{overflow-wrap:anywhere}
+.ticket li em{font-style:normal;font-weight:800;flex:none}
+.ticket li em.si{color:var(--green)}
+.ticket li em.no{color:var(--red)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:16px 0 0}
+.foot{margin-top:24px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+.foot b{color:var(--text)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<main class="stage">
+  <section class="intro" id="intro">
+    <p class="kicker">Vacaciones Recreativas</p>
+    <p class="big">¡Gran Clausura!</p>
+    <p class="sub">Confirma la asistencia de tus hijos</p>
+    <img class="portada" src="portada.jpg" alt="Estamos de vacaciones · Juégate los juegos" onerror="this.hidden=true">
+    <div class="sunbox">
+      <svg viewBox="0 0 200 200" aria-hidden="true">
+        <g class="rays" fill="#ffc83d">
+          <path d="M100 4l8 30h-16zM100 196l-8-30h16zM4 100l30-8v16zM196 100l-30 8v-16zM32 32l27 15-12 12zM168 168l-27-15 12-12zM168 32l-15 27-12-12zM32 168l15-27 12 12z"/>
+        </g>
+        <circle cx="100" cy="100" r="58" fill="#ffc83d"/>
+        <circle cx="100" cy="100" r="50" fill="#ffd970"/>
+      </svg>
+      <button class="tag" id="tag" aria-label="Abrir la confirmación">Toca<br>aquí</button>
+    </div>
+    <p style="margin-top:18px;color:var(--muted)">Toca el sol para confirmar</p>
+  </section>
+
+  <article class="card" id="card">
+    <p class="kicker">Vacaciones Recreativas</p>
+    <p class="big">¡Gran Clausura!</p>
+    <p class="lead">Confirma si tu hijo o tus hijos asistirán a la clausura. Si tienes varios, agrégalos todos.</p>
+    <div class="info" id="info"></div>
+
+    <div class="stats" aria-live="polite">
+      <div><b id="sFam">–</b><span>familias respondieron</span></div>
+      <div><b id="sSi">–</b><span>niños asistirán</span></div>
+    </div>
+
+    <form id="form" novalidate>
+      <h2><i>1</i> Acudiente</h2>
+      <label class="f" for="nm">Nombre completo</label>
+      <input class="t" id="nm" maxlength="60" placeholder="Ej.: María Angulo" autocomplete="name" required>
+      <div class="row2">
+        <div>
+          <label class="f" for="cel">Celular</label>
+          <input class="t" id="cel" inputmode="tel" maxlength="15" placeholder="300 123 4567" autocomplete="tel" required>
+        </div>
+        <div>
+          <label class="f" for="par">Parentesco</label>
+          <select class="t" id="par">
+            <option>Madre</option><option>Padre</option><option>Abuelo(a)</option>
+            <option>Tío(a)</option><option>Hermano(a)</option><option>Otro</option>
+          </select>
+        </div>
+      </div>
+
+      <h2><i>2</i> Hijos</h2>
+      <div id="kids"></div>
+      <button class="add" type="button" id="add">+ Agregar otro hijo</button>
+
+      <button class="btn main" type="submit" id="send">Confirmar asistencia</button>
+      <p class="msg" id="msg" aria-live="polite"></p>
+    </form>
+
+    <div class="ticket" id="ticket">
+      <small id="tNum">CONFIRMACIÓN</small>
+      <div class="who" id="tWho"></div>
+      <ul id="tList"></ul>
+    </div>
+    <div class="btns" id="after" hidden>
+      <a class="btn wa" id="wa" href="#" target="_blank" rel="noopener" hidden>Avisar por WhatsApp</a>
+      <button class="btn line" id="edit" type="button">Corregir</button>
+    </div>
+
+    <div class="foot">¿Te equivocaste? Vuelve a enviar con el <b>mismo celular</b> y tu confirmación se actualiza.</div>
+  </article>
+</main>
+
+<script>
+{
+/* ===== CONFIGURACIÓN: cambia solo estas líneas ===== */
+// URL de la aplicación web de Apps Script (termina en /exec)
+const API='https://script.google.com/macros/s/AKfycbz52UbYP8ZefzPtVcpnf9s-HM_bOIWUbjHCneNX9SLJm3pD1o6cLUrkhB4L_XaXtDnvhw/exec';
+// Datos de la clausura (déjalos en '' si no quieres mostrarlos)
+const FECHA='';      // Ej.: 'Viernes 9 de enero'
+const HORA='';       // Ej.: '3:00 p. m.'
+const LUGAR='';      // Ej.: 'Coliseo del colegio'
+// WhatsApp que recibe el aviso (57 + número). Déjalo en '' para no mostrar el botón
+const WHATSAPP='';
+let MAX_HIJOS=8;
+/* ==================================================== */
+
+const el=id=>document.getElementById(id);
+const apiOk=API.startsWith('https://script.google.com/');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* Datos de la clausura en etiquetas */
+[['📅',FECHA],['🕒',HORA],['📍',LUGAR]].forEach(([ic,t])=>{
+  if(!t)return;const s=document.createElement('span');s.textContent=ic+' '+t;el('info').appendChild(s);
+});
+
+/* Efecto: confeti y globos */
+const cv=el('fx'),ctx=cv.getContext('2d');
+let parts=[],running=false;
+const size=()=>{cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)};
+size();addEventListener('resize',size);
+const COLORES=['#ffc83d','#ff7a2f','#2fae5a','#4fb3ff','#ff5c8a'];
+function burst(x,y,n){
+  if(reduce)return;
+  for(let i=0;i<n;i++){
+    const ball=Math.random()<.2;
+    parts.push({x,y,vx:(Math.random()-.5)*12,vy:-Math.random()*14-6,r:Math.random()*6.28,vr:(Math.random()-.5)*.3,
+      ball,s:ball?7+Math.random()*5:4+Math.random()*5,c:COLORES[i%5],life:0});
+  }
+  if(!running){running=true;requestAnimationFrame(tick)}
+}
+function tick(){
+  ctx.clearRect(0,0,innerWidth,innerHeight);
+  parts=parts.filter(p=>p.y<innerHeight+60&&p.life<400);
+  for(const p of parts){
+    p.life++;p.vy+=p.ball?.12:.24;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;
+    ctx.save();ctx.translate(p.x,p.y);ctx.fillStyle=p.c;
+    if(p.ball){
+      ctx.beginPath();ctx.ellipse(0,0,p.s*.85,p.s,0,0,6.28);ctx.fill();
+      ctx.strokeStyle='rgba(22,50,79,.35)';ctx.beginPath();ctx.moveTo(0,p.s);ctx.lineTo(0,p.s*2.6);ctx.stroke();
+    }else{ctx.rotate(p.r);ctx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2)}
+    ctx.restore();
+  }
+  if(parts.length)requestAnimationFrame(tick);else{running=false;ctx.clearRect(0,0,innerWidth,innerHeight)}
+}
+
+/* Abrir la tarjeta */
+el('tag').addEventListener('click',()=>{
+  const r=el('tag').getBoundingClientRect();
+  burst(r.left+r.width/2,r.top+r.height/2,90);
+  setTimeout(()=>el('intro').classList.add('gone'),500);
+  setTimeout(()=>{el('intro').style.display='none';el('card').classList.add('show');scrollTo(0,0)},1000);
+});
+
+/* Lista de hijos: cada uno con nombre, edad y Sí / No */
+function addKid(datos){
+  const box=el('kids');
+  if(box.children.length>=MAX_HIJOS)return;
+  const d=document.createElement('div');d.className='kid si';d.dataset.a='Sí';
+  d.innerHTML='<div class="top"><b></b><button type="button" class="del">Quitar</button></div>'+
+    '<div class="kgrid"><div><label class="f">Nombre del niño o niña</label><input class="t kn" maxlength="60" placeholder="Nombre completo"></div>'+
+    '<div><label class="f">Edad</label><input class="t ke" inputmode="numeric" maxlength="2" placeholder="8"></div></div>'+
+    '<div class="yesno" role="group" aria-label="¿Asiste a la clausura?"><button type="button" class="y" aria-pressed="true">✔ Sí asiste</button><button type="button" class="n" aria-pressed="false">✖ No asiste</button></div>';
+  if(datos){d.querySelector('.kn').value=datos.n||'';d.querySelector('.ke').value=datos.e||'';setAsiste(d,datos.a||'Sí')}
+  box.appendChild(d);renumber();
+  return d;
+}
+function setAsiste(d,a){
+  d.dataset.a=a;d.classList.toggle('si',a==='Sí');d.classList.toggle('no',a==='No');
+  d.querySelector('.y').setAttribute('aria-pressed',a==='Sí');d.querySelector('.n').setAttribute('aria-pressed',a==='No');
+}
+function renumber(){
+  const kids=[...el('kids').children];
+  kids.forEach((d,i)=>{
+    d.querySelector('.top b').textContent='Hijo '+(i+1);
+    d.querySelector('.del').hidden=kids.length===1;
+    const [ln,le]=d.querySelectorAll('label');const kn=d.querySelector('.kn'),ke=d.querySelector('.ke');
+    kn.id='kn'+i;ln.htmlFor=kn.id;ke.id='ke'+i;le.htmlFor=ke.id;
+  });
+  el('add').disabled=kids.length>=MAX_HIJOS;
+}
+el('kids').addEventListener('click',e=>{
+  const d=e.target.closest('.kid');if(!d)return;
+  if(e.target.closest('.y'))setAsiste(d,'Sí');
+  else if(e.target.closest('.n'))setAsiste(d,'No');
+  else if(e.target.closest('.del')){d.remove();renumber()}
+});
+el('kids').addEventListener('input',e=>{if(e.target.matches('.ke'))e.target.value=e.target.value.replace(/\D/g,'')});
+el('add').addEventListener('click',()=>{const d=addKid();if(d)d.querySelector('.kn').focus()});
+addKid();
+
+/* Contadores generales */
+function showStats(j){if(j&&j.ok){el('sFam').textContent=j.familias;el('sSi').textContent=j.asisten}}
+(async()=>{
+  if(!apiOk)return;
+  try{const j=await (await fetch(API+'?action=resumen')).json();showStats(j);if(j.maxHijos){MAX_HIJOS=j.maxHijos;renumber()}}catch(_){}
+})();
+
+/* Enviar */
+el('form').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const msg=el('msg');msg.textContent='';
+  const name=el('nm').value.trim().replace(/\s+/g,' ');
+  const cel=el('cel').value.replace(/\D/g,'');
+  const par=el('par').value;
+  if(!name){msg.textContent='Escribe el nombre del acudiente.';el('nm').focus();return}
+  if(cel.length<7){msg.textContent='Escribe un celular válido.';el('cel').focus();return}
+  const hijos=[];
+  for(const d of el('kids').children){
+    const n=d.querySelector('.kn').value.trim().replace(/\s+/g,' ');
+    if(!n){msg.textContent='Escribe el nombre de cada hijo (o quita la casilla vacía).';d.querySelector('.kn').focus();return}
+    hijos.push({n,e:d.querySelector('.ke').value,a:d.dataset.a});
+  }
+  if(!apiOk){msg.textContent='La página aún no está conectada a la hoja.';return}
+
+  const btn=el('send');btn.disabled=true;btn.textContent='Enviando…';
+  let j=null;
+  try{
+    const q='?action=confirmar&acudiente='+encodeURIComponent(name)+'&celular='+encodeURIComponent(cel)+
+      '&parentesco='+encodeURIComponent(par)+'&hijos='+encodeURIComponent(JSON.stringify(hijos));
+    j=await (await fetch(API+q)).json();
+  }catch(_){}
+  btn.disabled=false;btn.textContent='Confirmar asistencia';
+  if(!j||!j.ok){msg.textContent=(j&&j.error)||'No se pudo enviar. Revisa tu internet e inténtalo de nuevo.';return}
+  showStats(j);
+
+  /* Constancia */
+  el('tNum').textContent=(j.actualizado?'CONFIRMACIÓN ACTUALIZADA':'CONFIRMACIÓN')+' · FAMILIA N.º '+j.numero;
+  el('tWho').textContent=name+' ('+par+')';
+  const ul=el('tList');ul.innerHTML='';
+  hijos.forEach(h=>{
+    const li=document.createElement('li');
+    const s=document.createElement('span');s.textContent=h.n+(h.e?' · '+h.e+' años':'');
+    const m=document.createElement('em');m.className=h.a==='Sí'?'si':'no';m.textContent=h.a==='Sí'?'✔ Asiste':'✖ No asiste';
+    li.append(s,m);ul.appendChild(li);
+  });
+  el('form').hidden=true;
+  const tk=el('ticket');tk.classList.remove('show');void tk.offsetWidth;tk.classList.add('show');
+  el('after').hidden=false;
+  const r=tk.getBoundingClientRect();burst(r.left+r.width/2,r.top+40,80);
+  tk.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});
+
+  if(WHATSAPP){
+    const texto='Clausura Vacaciones Recreativas · Familia N.º '+j.numero+'\nAcudiente: '+name+' ('+par+')\n'+
+      hijos.map(h=>'- '+h.n+': '+(h.a==='Sí'?'asiste':'no asiste')).join('\n');
+    el('wa').href='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(texto);el('wa').hidden=false;
+  }
+  try{localStorage.setItem('clausura_datos',JSON.stringify({name,cel,par,hijos}))}catch(_){}
+});
+el('edit').addEventListener('click',()=>{
+  el('form').hidden=false;el('ticket').classList.remove('show');el('after').hidden=true;
+  el('form').scrollIntoView({behavior:reduce?'auto':'smooth'});
+});
+
+/* Si ya había confirmado en este celular, se llenan sus datos */
+try{
+  const g=JSON.parse(localStorage.getItem('clausura_datos')||'null');
+  if(g){el('nm').value=g.name||'';el('cel').value=g.cel||'';el('par').value=g.par||'Madre';
+    if(Array.isArray(g.hijos)&&g.hijos.length){el('kids').innerHTML='';g.hijos.forEach(h=>addKid(h))}}
+}catch(_){}
+}
+</script>
+</body>
+</html>
